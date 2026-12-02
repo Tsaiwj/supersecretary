@@ -15,6 +15,7 @@ if(memberRouteHint(location.search)==='share'){document.documentElement.dataset.
 #binding[aria-busy="true"] button::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.55em;vertical-align:-.15em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:binding-spin .8s linear infinite}
 @keyframes binding-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#binding[aria-busy="true"] button::before{animation:none}}
 #cancelPrompt{max-width:min(25rem,90vw);border:0;border-radius:1rem;padding:1.25rem;color:inherit}#cancelPrompt::backdrop{background:#15252588}#cancelPrompt button[value="yes"]{background:#ab2828;color:white}
+.statusBadge{display:inline-block;border:1.5px solid currentColor;border-radius:.4rem;padding:.08em .45em;font-weight:700}.statusBadge[data-state="待確認"]{color:#ab2430;background:#fff5f5}.statusBadge[data-state="已確認"]{color:#17633b;background:#effaf3}.productionLine{border-bottom:1px solid #d6e2df;padding:.25rem 0;overflow-wrap:anywhere}.productionLine p{white-space:pre-wrap}.productionLine h4{margin-bottom:.25rem}
 </style>
 
 <script>
@@ -73,9 +74,21 @@ async function done(ticket,created=false,summary){$('binding').hidden=$('action'
   if(!ticket){showState(created?'綁定成功！已儲存你的姓名、手機和 LINE 帳號。':'這個 LINE 帳號已完成會員綁定，不需再次輸入。');$('continue').hidden=false;return;}
   const r=summary||await api('review',{ticket,token:liff.getAccessToken()});
   showState(r.product+' × '+r.quantity+'，合計 '+money(r.amount)+'。請只確認你自己剛填寫的訂單。');
-  action('確認送出這筆訂單',async()=>{showState('正在送出，請稍候…');const j=await api('confirm',{ticket,token:liff.getAccessToken()});
-    const receipt=(j.existing?'這筆訂單已經送出，不需重複訂購。':'訂單已送出！')+' 品項：'+r.product+' × '+r.quantity+'，編號：'+j.order+'，金額 '+money(j.amount)+'，狀態：'+j.status+'。';
-    showState(receipt+(j.notice?' '+j.notice:''));$('action').hidden=true;$('continue').hidden=false;window.alert(receipt);});
+  action('確認送出這筆訂單',async()=>{
+    showState('正在送出，請稍候…');const probe=window.crypto?.randomUUID?.(),params={ticket,probe,token:liff.getAccessToken()};let shown=false,finished=false,timer;
+    function display(j){
+      const text=(j.existing?'這筆訂單已經送出，不需重複訂購。':'訂單已送出！')+' 品項：'+r.product+' × '+r.quantity+'，編號：'+j.order+'，金額 '+money(j.amount)+'，狀態：';
+      showState(text);$('state').append(statusBadge(j.status),document.createTextNode('。'+(j.notice||'')));$('action').hidden=true;$('continue').hidden=false;
+      if(!shown){shown=true;window.alert(text+j.status+'。');}
+    }
+    async function probeReceipt(left){
+      try{const j=await api('commitReceipt',params);if(!finished&&j.receipt)display(j.receipt);}catch(_){}
+      if(left>1&&!finished&&!shown)timer=setTimeout(()=>probeReceipt(left-1),3000);
+    }
+    if(probe)timer=setTimeout(()=>probeReceipt(3),2500);
+    try{display(await api('confirm',params));}catch(err){if(!shown)throw err;}
+    finally{finished=true;clearTimeout(timer);}
+  });
 }
 function paintEntry(page){
   const captions={share:['分享服務名片','即將開啟 LINE 分享對象名單。','正在準備服務名片…'],verify:['LINE 會員綁定','第一次來，只需登記姓名與聯絡手機。','正在確認會員狀態…'],checkout:['確認貼圖與名片訂單','確認會員及金額後，才會正式建立訂單。','正在確認會員狀態…'],myOrders:['我的訂單','最新訂單排在前面。「待確認」代表管理員尚未接單，這時可自行取消。','正在查詢…'],adminName:['依姓名查詢訂單','限授權管理員使用。','正在確認管理員權限…'],adminDate:['依日期查詢訂單','依台灣日期查詢，最新訂單優先。','正在確認管理員權限…']};
@@ -101,19 +114,44 @@ function confirmCancel(r){
   $('cancelItem').textContent=detail;dialog.returnValue='';dialog.showModal();
   return new Promise(resolve=>dialog.addEventListener('close',()=>resolve(dialog.returnValue==='yes'),{once:true}));
 }
-function orderCard(r,admin){
-  const a=create('article',null,'panel'),status=create('p','狀態：'+r.status),feedback=create('p');feedback.setAttribute('role','status');
+function statusBadge(value){const badge=create('span',value,'statusBadge');badge.dataset.state=value;return badge;}
+function detailsBox(r,admin,initial){
+  const box=create('section'),b=create('button','查看製作明細'),body=create('div');b.type='button';b.setAttribute('aria-expanded','false');body.hidden=true;box.append(b,body);
+  let loaded=false;
+  function render(lines){
+    body.replaceChildren();
+    if(!lines.length)body.append(create('p','這筆訂單沒有製作明細。'));
+    for(const item of lines){
+      const isCard=r.kind==='LINE數位名片',block=create('section',null,'productionLine');
+      block.append(create('h4','第 '+item.seq+(isCard?' 頁':' 張')),create('p',item.text||'（未填寫內容）'));
+      for(const [label,val] of [['文字方案',item.pack],['名片顯示姓名',item.name],['公司／職稱',item.company],['聯絡方式',item.contact],['製作備註',item.note]])if(val)block.append(create('p',label+'：'+val));
+      if(isCard&&item.asset){try{const url=new URL(item.asset);if(url.protocol==='https:'&&!url.username&&!url.password){const link=create('a','開啟第 '+item.seq+' 頁素材');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';block.append(link);}}catch(_){}}
+      body.append(block);
+    }
+    loaded=true;
+  }
+  function expand(on){body.hidden=!on;b.textContent=on?'收合製作明細':'查看製作明細';b.setAttribute('aria-expanded',String(on));}
+  b.onclick=async()=>{if(!body.hidden){expand(false);return;}expand(true);if(loaded)return;
+    b.disabled=true;body.textContent='正在讀取製作明細…';
+    try{render((await api(admin?'adminProduction':'myProduction',{order:r.order,token:liff.getAccessToken()})).lines);}
+    catch(e){body.textContent=e.message;b.textContent='收合後可重新查詢';}finally{b.disabled=false;}
+  };
+  if(initial){render(initial);expand(true);}return box;
+}
+function orderCard(r,admin,initial){
+  const a=create('article',null,'panel'),status=create('p','狀態：'),feedback=create('p');status.append(statusBadge(r.status));feedback.setAttribute('role','status');
   a.append(create('h3',r.product),create('p',(admin?r.name+' · ':'')+r.kind+' · '+r.date),create('p','訂單編號：'+r.order),create('p','數量：'+r.qty+'　金額：NT$ '+r.amount),status);
   if(r.status==='待確認'){
-    const b=create('button',admin?'確認接單':'取消訂單');b.type='button';
+    const b=create('button',admin?'接受訂單':'取消訂單');b.type='button';
     b.onclick=async()=>{
       if(b.disabled||!(admin?window.confirm('確認要接下這筆「'+r.product+'」訂單嗎？'):await confirmCancel(r)))return;
       b.disabled=true;feedback.textContent='處理中…';
       try{const res=await api(admin?'adminConfirm':'cancelOrder',{order:r.order,token:liff.getAccessToken()});
-        status.textContent='狀態：'+res.status;feedback.textContent='';b.remove();window.alert('訂單'+res.status+'。');
+        status.replaceChildren('狀態：',statusBadge(res.status));feedback.textContent='';b.remove();window.alert('訂單'+res.status+'。');
       }catch(e){feedback.textContent=e.message;b.disabled=false;}
     };a.append(b,feedback);
   }
+  a.append(detailsBox(r,admin,initial));
   return a;
 }
 function pageButtons(box,data,go){
@@ -161,6 +199,11 @@ async function memberBoot(){
   paintEntry(page);
   if(!session){delete document.documentElement.dataset.start;showState('請先登入 LINE。');action('使用 LINE 登入',()=>liff.login());return;}
   if(share){await autoShare(prepared);return;}
+  if(page==='adminOrder'){
+    $('heading').textContent=document.title='管理員訂單明細';$('intro').textContent='核對製作需求後，可確認接單。';showState('正在確認權限並讀取這筆訂單…');
+    const res=await api('adminProduction',{order:q.get('order'),token:liff.getAccessToken()});
+    const box=$('adminTools');box.replaceChildren(orderCard(res.summary,true,res.lines));box.hidden=false;showState('已開啟指定訂單。');return;
+  }
   if(page==='adminName'||page==='adminDate'){await adminView(page==='adminName'?'name':'date',q.get('date'));return;}
   if(page==='myOrders'){await myOrdersView(q.get('kind'),Number(q.get('p')||0));return;}
   const token=liff.getAccessToken();

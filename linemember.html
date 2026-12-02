@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LINE 會員服務</title>
+<script>
+// Presentation hint only. Never change the URL or use it for authorization before LIFF init.
+function memberRouteHint(search){
+  const q=new URLSearchParams(search),direct=q.get('page');if(direct)return direct;
+  let s=q.get('liff.state')||'';
+  for(let i=0;s&&i<3;i++){
+    const mark=s.indexOf('?'),hint=new URLSearchParams((mark<0?s:s.slice(mark+1)).split('#')[0]).get('page');
+    if(hint)return hint;
+    try{const next=decodeURIComponent(s);if(s===next)break;s=next;}catch{break;}
+  }return '';
+}
+if(memberRouteHint(location.search)==='share'){document.documentElement.dataset.start='share';document.title='正在準備轉分享';}
+</script><style>#shareStart{display:none}html[data-start="share"] #shareStart{display:block;padding:2rem 1rem}html[data-start="share"] #memberMain{display:none}</style>
+
+<script>
+// 公開的 Google 網頁應用程式網址。訂購站不需要 LIFF 設定。
+window.SHOP_CONFIG={
+  apiUrl: 'https://script.google.com/macros/s/AKfycbxi8LjeVIoHw0oAF-AyF6HCXqCSgMSHUW3VNfPCPy_tFhlUupsLEJLk4t2Rz1OFg27C_Q/exec',
+};
+
+</script>
+<style>
+:root{color-scheme:light;--ink:#172f32;--muted:#465d60;--blue:#184d83;--paper:#f6f9fa;--line:#b8cac8;font:100%/1.6 system-ui,"Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 2rem,52rem);margin:auto}.narrow{max-width:38rem}header,footer{padding:1.3rem .2rem}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.brand{font-weight:900}.eyebrow{font:700 .8rem/1.6 system-ui;letter-spacing:.12em}a{color:var(--blue);font-weight:650;text-underline-offset:.2em}
+.hero{background:#e3efe9;position:relative;display:flex;align-items:center;justify-content:space-between;border-radius:1.4rem;margin:1.4rem 0;padding:clamp(1.2rem,4vw,2.6rem);overflow:hidden;border:1px solid #a2c2b8}.hero img{width:clamp(4.8rem,20%,10rem);flex:none}.hero h1{font-size:clamp(1.55rem,4vw,2.6rem);line-height:1.22;letter-spacing:-.04em;margin:.5rem 0}.hero p{margin:.4rem 0}.tiles,.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.tiles button{display:flex;align-items:center;background:white;text-align:left;padding:.7rem;border:1px solid var(--line);font-size:1.14rem;min-width:0}.tiles img{width:30%;max-width:6rem}.tiles small{display:block;font-size:.875rem;font-weight:500;color:var(--muted)}.tiles button[aria-pressed=true],.chips button[aria-pressed=true]{background:#e1f2ea;border-color:#286649;box-shadow:inset 0 0 0 1px #286649}
+button,select,input,textarea{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:.7rem;padding:.55rem .9rem;font-weight:700;background:#fff;cursor:pointer;min-height:44px}button:disabled{opacity:.52;cursor:default}input,textarea,select{width:100%;background:white;border:1px solid #85999a;padding:.7rem;border-radius:.6rem;margin:.2rem 0 .6rem}select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='m2 2 6 6 6-6' fill='none' stroke='%23245' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .8rem center;padding-right:2.4rem}label{display:block;font-weight:650;margin-top:.6rem}textarea{resize:vertical}
+#form,.panel{background:#fff;padding:clamp(1rem,4vw,2.2rem);border:1px solid var(--line);border-radius:1rem;margin:1rem 0}h2,h3{line-height:1.4;margin:.6rem 0}h3{font-size:1.12rem}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}.chips button{font-size:.9rem;padding:.4rem .7rem}.hint,footer,#status,#state{color:var(--muted)}footer{text-align:center;font-size:.875rem}.total{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:1.2rem 0 .7rem;padding-top:1rem}.total strong{font-size:1.35rem}.primary{width:100%;background:#174d44;color:white;border-color:#174d44;padding:.8rem}#alert{background:#fff3c0;padding:.8rem;border-radius:.6rem;margin:.8rem 0;overflow-wrap:anywhere}#continue,#friend,#action{margin:.4rem 0}#continue:not([hidden]),#friend:not([hidden]){display:block}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #227bbe;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:34rem){.tiles{grid-template-columns:1fr}.tiles img{width:4rem}.pair{grid-template-columns:1fr;gap:0}.hero img{width:4.5rem}main{width:calc(100% - 1.25rem)}}
+
+</style></head><body><main id="shareStart" class="narrow" role="status"><h1>正在準備轉分享…</h1><p>名片準備好後會自動開啟 LINE 分享名單。</p></main><main id="memberMain" class="narrow"><header><span class="brand">✳ 客訂工房</span><a id="shop">瀏覽訂購站</a></header>
+<section class="hero"><div><span class="eyebrow">MEMBER DESK</span><h1 id="heading">LINE 會員服務</h1><p id="intro"></p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgMjQwIDE3MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImNhcmQtdGl0bGUiPgogIDx0aXRsZSBpZD0iY2FyZC10aXRsZSI+6JaE6I2357ag6IiH6JeN6Imy55aK5pS+55qE5pW45L2N5ZCN54mHPC90aXRsZT4KICA8ZyBzdHJva2U9IiMyMzI3NDMiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSAxMjMgODYpIj4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ2IiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiMyMzI3NDMiLz4KICAgICAgPHJlY3QgeD0iNDUiIHk9IjQyIiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiM4MTlkZmEiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFlNGZmIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTE2NCA1M2gxMHE1IDAgNSA1djciLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0icm90YXRlKC05IDExOCA4NSkiPgogICAgICA8cmVjdCB4PSIzNSIgeT0iMzQiIHdpZHRoPSIxNDkiIGhlaWdodD0iOTMiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIvPgogICAgICA8cmVjdCB4PSI0MSIgeT0iNDAiIHdpZHRoPSIxMzciIGhlaWdodD0iODEiIHJ4PSIxMCIgZmlsbD0iIzhiZDljYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ5IiB3aWR0aD0iNDciIGhlaWdodD0iNjIiIHJ4PSI4IiBmaWxsPSIjZTVmZmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHBhdGggZmlsbD0iIzQ5NjNiOSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNTQgMTA0YzItMTIgMTAtMTggMTgtMThzMTcgNiAxOSAxOFoiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZDZiMiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNjAgNzNjMC04IDYtMTQgMTMtMTQgOCAwIDEzIDcgMTMgMTVzLTQgMTUtMTMgMTVjLTggMC0xMy04LTEzLTE2WiIvPgogICAgICA8cGF0aCBmaWxsPSIjMzUzOTUzIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik01OSA3NGMtMi03IDEtMTUgNi0xOCA1LTQgMTQtMyAxNyAxIDUtMSA4IDMgNyA3IDAgMy0yIDctNSA4LTMtMi00LTYtNS04LTQgNS0xMSA4LTIwIDEwWiIvPgogICAgICA8ZyBmaWxsPSIjMjMyNzQzIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjY5IiBjeT0iNzYiIHI9IjEuNSIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNzYiIHI9IjEuNSIvPjwvZz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik03MiA4MXEzIDMgNi0xIi8+CiAgICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTEwOCA2MWgzOSIvPgogICAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTEwOCA3NGg1M20tNTMgOWgzMyIvPgogICAgICA8cmVjdCB4PSIxMDgiIHk9Ijk0IiB3aWR0aD0iMzkiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmNmJjIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0iI2ZmZTM2NSIgZD0ibTE5NCA4MyA4IDEyIDE0IDMtMTAgMTEgMSAxNi0xNC03LTE0IDYgMi0xNi0xMC0xMSAxNS0yWiIvPgogICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im0xODYgMTA1IDQgNCA4LTkiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Im0zOCAzMi02LTdtMTMgMy0xLTltMTYxIDQ1IDgtMyIvPgogICAgPHBhdGggZmlsbD0iI2ZlYjJiYyIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im01MiAxMzMgMyA3IDcgMy03IDMtMyA4LTMtOC03LTMgNy0zWiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""></section>
+<section class="panel"><p id="state" role="status">正在開啟服務…</p><a hidden id="friend">加入官方帳號</a>
+<div id="adminTools" hidden></div>
+<form id="binding" hidden><label>姓名<input id="name" maxlength="60" autocomplete="name" required></label><label>聯絡手機<input id="phone" maxlength="10" pattern="09[0-9]{8}" inputmode="tel" autocomplete="tel-national" placeholder="09 開頭的十碼手機" required></label><p class="hint">姓名與手機將與此 LINE 帳號一起儲存，供會員識別與本次及後續訂單聯絡。手機是自填聯絡資料，不是簡訊驗證。</p><button class="primary">同意並完成綁定</button></form>
+<button class="primary" hidden id="action"></button><a hidden id="continue">開始選購貼圖與名片</a></section><footer>客訂服務工作室 · LINE 會員服務</footer></main><script>
+'use strict';
+const cfg=window.SHOP_CONFIG,$=id=>document.getElementById(id),GATE='請先加入官方帳號綁定LINE會員才可以選購填寫';
+const preview=!cfg.apiUrl;
+function linkFor(id,local,query=''){return id?'https://liff.line.me/'+id+query:local+query;}
+async function api(action,data){
+  const init=data?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...data,action})}:{};
+  const r=await fetch(cfg.apiUrl+(data?'':'?action='+encodeURIComponent(action)),{...init,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+  if(!r.ok)throw Error('無法連線，請稍後再試');const j=await r.json();if(!j.ok)throw Error(j.message||'無法完成');return j;
+}
+function create(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
+function opt(el,list){el.replaceChildren(...list.map(v=>{const o=create('option',String(v));o.value=v;return o;}));}
+function money(n){return 'NT$ '+n.toLocaleString('zh-TW');}
+function msg(el,text){el.textContent=text;el.hidden=!text;}
+function addFriend(el){if(/^https:\/\//.test(cfg.friendUrl)){el.href=cfg.friendUrl;el.hidden=false;}}
+const sample={service:{name:'示範工作室'},enabled:{sticker:true,card:true},sticker:[{name:'一般貼圖（靜態）',unit:100,counts:[8,16,24,32,40]}],
+card:[{name:'左滑名片',price:4000,base:5,counts:[5,6,7,8,9,10,11,12],extra:1000,years:5},{name:'短影片貼圖',price:3000,base:1,counts:[1],extra:0,years:5}],
+packs:[{name:'示範問候語',words:['早安','你好','晚安','加油','收到','期待','謝謝','辛苦了'],custom:false},{name:'其他自訂',words:[],custom:true}],notes:{card:[],sticker:[]}};
+
+</script>
+<script>
+'use strict';
+const liffId='2010415210-c2I5pe4y';
+cfg.friendUrl=''; // 選填：官方帳號加好友網址
+async function initMemberLine(){
+  if(!window.liff)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://static.line-scdn.net/liff/edge/2/sdk.js';sc.onload=ok;sc.onerror=()=>no(Error('LINE 登入元件未載入'));document.head.append(sc);});
+  await liff.init({liffId});return liff.isLoggedIn();
+}
+const shop=linkFor(liffId,'','?page=shop');$('shop').href=$('continue').href=shop;addFriend($('friend'));
+function showState(t){$('state').textContent=t;}
+function action(label,handler){const b=$('action');b.textContent=label;b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await handler();}catch(e){showState(e.message);}finally{b.disabled=false;}};}
+async function done(ticket,created=false){$('binding').hidden=$('action').hidden=true;
+  if(!ticket){showState(created?'綁定成功！已儲存你的姓名、手機和 LINE 帳號。':'這個 LINE 帳號已完成會員綁定，不需再次輸入。');$('continue').hidden=false;return;}
+  const r=await api('review',{ticket,token:liff.getAccessToken()});
+  showState(r.product+' × '+r.quantity+'，合計 '+money(r.amount)+'。請只確認你自己剛填寫的訂單。');
+  action('確認送出這筆訂單',async()=>{const j=await api('confirm',{ticket,token:liff.getAccessToken()});showState('訂單已收到！編號：'+j.order+'，金額 '+money(j.amount)+'。');$('action').hidden=true;$('continue').hidden=false;});
+}
+function paintEntry(page){
+  const captions={share:['分享服務名片','即將開啟 LINE 分享對象名單。','正在準備服務名片…'],verify:['LINE 會員綁定','第一次來，只需登記姓名與聯絡手機。','正在確認會員狀態…'],checkout:['確認貼圖與名片訂單','確認會員及金額後，才會正式建立訂單。','正在確認會員狀態…'],myOrders:['我的訂單','查詢結果會傳到你與官方帳號的聊天室。','正在查詢…'],adminName:['依姓名查詢訂單','限授權管理員使用。','正在確認管理員權限…'],adminDate:['依日期查詢訂單','依台灣日期查詢，最新訂單優先。','正在確認管理員權限…']};
+  const v=Object.prototype.hasOwnProperty.call(captions,page)?captions[page]:['LINE 會員服務','','正在開啟服務…'];$('heading').textContent=v[0];$('intro').textContent=v[1];showState(v[2]);document.title=v[0];
+}
+function prepareShare(){return api('service').then(r=>({card:r.data}),error=>({error}));}
+async function autoShare(prepared){
+  if(!liff.isApiAvailable('shareTargetPicker')){delete document.documentElement.dataset.start;showState('無法開啟分享名單，請在 LINE 中開啟，並確認已啟用 Share Target Picker。');return;}
+  const {card,error}=await (prepared||prepareShare());if(error)throw error;
+  async function pick(){
+    $('action').hidden=true;
+    try{const result=await liff.shareTargetPicker([card]);if(result){showState('服務名片已分享。');return;}showState('分享視窗已關閉，未確認是否送出。');}
+    catch{showState('LINE 未能自動開啟名單，請點下方按鈕再試一次。');}
+    finally{delete document.documentElement.dataset.start;}
+    action('重新開啟分享名單',pick);$('action').style.backgroundColor='#C62828';
+  }
+  await pick();
+}
+async function adminView(mode){
+  await api('adminAccess',{token:liff.getAccessToken()});
+  const box=$('adminTools'),form=create('form'),label=create('label',mode==='name'?'客戶完整姓名':'訂購日期（台灣時間）'),input=create('input'),submit=create('button','查詢訂單','primary'),results=create('div');
+  input.type=mode==='name'?'text':'date';input.required=true;input.maxLength=60;input.autocomplete='off';label.append(input);
+  form.append(label,submit);box.append(form,results);box.hidden=false;showState('請輸入查詢條件。');let busy=false;
+  async function search(query,page){
+    if(busy)return;busy=true;submit.disabled=true;results.replaceChildren();showState('正在查詢…');
+    try{const {data}=await api('adminQuery',{mode,query,page,token:liff.getAccessToken()});
+      showState(data.total?'共 '+data.total+' 筆，第 '+(page+1)+' / '+data.pages+' 頁。':'沒有符合條件的訂單。');
+      for(const r of data.rows){const a=create('article',null,'panel');a.append(create('h3',r.product),create('p',r.name+' · '+r.kind+' · '+r.date),create('p','訂單編號：'+r.order),create('p','數量：'+r.qty+'　金額：NT$ '+r.amount+'　狀態：'+r.status));results.append(a);}
+      for(const [text,n] of [['上一頁',page-1],['下一頁',page+1]])if(n>=0&&n<data.pages){const b=create('button',text);b.onclick=()=>search(query,n);results.append(b);}
+    }catch(e){showState(e.message);}finally{busy=false;submit.disabled=false;}
+  }
+  form.onsubmit=e=>{e.preventDefault();search(input.value.trim(),0);};
+}
+async function memberBoot(){
+  const hint=memberRouteHint(location.search);
+  const prepared=hint==='share'&&!new URLSearchParams(location.search).has('liff.state')?prepareShare():null;
+  if(hint!=='share')paintEntry(hint);
+  const session=await initMemberLine(),q=new URL(location.href).searchParams;
+  if(q.has('liff.state')&&!q.has('page')){
+    // Normally LINE performs this transition itself. Some clients retain the
+    // share state after init: restart on the same endpoint without OAuth data.
+    if(memberRouteHint(location.search)==='share'){const next=new URL(location.href);next.search='?page=share';next.hash='';location.replace(next.href);}
+    return;
+  }
+  const page=q.get('page')||hint||'verify',share=page==='share',ticket=page==='checkout'?q.get('ticket'):'';
+  if(share)document.documentElement.dataset.start='share';else delete document.documentElement.dataset.start;
+  if(page==='shop'){const r=await api('shopSite');location.replace(r.url);return;}
+  if(page==='checkout'&&!/^[a-f0-9-]{36}$/i.test(ticket||''))throw Error('訂單確認連結無效，請回到訂購網站。');
+  paintEntry(page);
+  if(!session){delete document.documentElement.dataset.start;showState('請先登入 LINE。');action('使用 LINE 登入',()=>liff.login());return;}
+  if(share){await autoShare(prepared);return;}
+  if(page==='adminName'||page==='adminDate'){await adminView(page==='adminName'?'name':'date');return;}
+  if(page==='myOrders'){
+    const r=await api('myOrders',{kind:q.get('kind'),page:Number(q.get('p')||0),token:liff.getAccessToken()});showState(r.notice);
+    if(liff.isInClient())liff.closeWindow();return;
+  }
+  const token=liff.getAccessToken();
+  try{if((await api('state',{token})).bound){await done(ticket);return;}}catch(e){showState(e.message);action('重新確認',()=>location.reload());return;}
+  showState('第一次綁定，請填寫姓名與手機。');$('binding').hidden=false;
+  $('binding').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const r=await api('bind',{token:liff.getAccessToken(),name:$('name').value,phone:$('phone').value});await done(ticket,r.created);}catch(e){showState(e.message);action('重新確認',()=>location.reload());}finally{b.disabled=false;}};
+}
+memberBoot().catch(e=>{delete document.documentElement.dataset.start;showState(e.message||'無法連線');action('重新載入',()=>location.reload());});
+
+</script>
+</body></html>

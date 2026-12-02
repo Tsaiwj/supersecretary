@@ -64,9 +64,9 @@ async function initMemberLine(){
 const shop=linkFor(liffId,'','?page=shop');$('shop').href=$('continue').href=shop;addFriend($('friend'));
 function showState(t){$('state').textContent=t;}
 function action(label,handler){const b=$('action');b.textContent=label;b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await handler();}catch(e){showState(e.message);}finally{b.disabled=false;}};}
-async function done(ticket,created=false){$('binding').hidden=$('action').hidden=true;
+async function done(ticket,created=false,summary){$('binding').hidden=$('action').hidden=true;
   if(!ticket){showState(created?'綁定成功！已儲存你的姓名、手機和 LINE 帳號。':'這個 LINE 帳號已完成會員綁定，不需再次輸入。');$('continue').hidden=false;return;}
-  const r=await api('review',{ticket,token:liff.getAccessToken()});
+  const r=summary||await api('review',{ticket,token:liff.getAccessToken()});
   showState(r.product+' × '+r.quantity+'，合計 '+money(r.amount)+'。請只確認你自己剛填寫的訂單。');
   action('確認送出這筆訂單',async()=>{const j=await api('confirm',{ticket,token:liff.getAccessToken()});showState('訂單已收到！編號：'+j.order+'，金額 '+money(j.amount)+'。');$('action').hidden=true;$('continue').hidden=false;});
 }
@@ -123,10 +123,11 @@ async function memberBoot(){
   if(page==='adminName'||page==='adminDate'){await adminView(page==='adminName'?'name':'date');return;}
   if(page==='myOrders'){
     const r=await api('myOrders',{kind:q.get('kind'),page:Number(q.get('p')||0),token:liff.getAccessToken()});showState(r.notice);
+    if(r.empty){$('intro').textContent='這是目前所選類型的查詢結果。';return;}
     if(liff.isInClient())liff.closeWindow();return;
   }
   const token=liff.getAccessToken();
-  try{if((await api('state',{token})).bound){await done(ticket);return;}}catch(e){showState(e.message);action('重新確認',()=>location.reload());return;}
+  try{const s=await api('state',ticket?{token,ticket}:{token});if(s.bound){await done(ticket,false,s.review);return;}}catch(e){showState(e.message);action('重新確認',()=>location.reload());return;}
   showState('第一次綁定，請填寫姓名與手機。');$('binding').hidden=false;
   $('binding').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{const r=await api('bind',{token:liff.getAccessToken(),name:$('name').value,phone:$('phone').value});await done(ticket,r.created);}catch(e){showState(e.message);action('重新確認',()=>location.reload());}finally{b.disabled=false;}};
 }

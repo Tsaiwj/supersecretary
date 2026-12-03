@@ -16,6 +16,10 @@ if(memberRouteHint(location.search)==='share'){document.documentElement.dataset.
 @keyframes binding-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#binding[aria-busy="true"] button::before{animation:none}}
 #cancelPrompt{max-width:min(25rem,90vw);border:0;border-radius:1rem;padding:1.25rem;color:inherit}#cancelPrompt::backdrop{background:#15252588}#cancelPrompt button[value="yes"]{background:#ab2828;color:white}
 .statusBadge{display:inline-block;border:1.5px solid currentColor;border-radius:.4rem;padding:.08em .45em;font-weight:700}.statusBadge[data-state="待確認"]{color:#ab2430;background:#fff5f5}.statusBadge[data-state="已確認"]{color:#17633b;background:#effaf3}.productionLine{border-bottom:1px solid #d6e2df;padding:.25rem 0;overflow-wrap:anywhere}.productionLine p{white-space:pre-wrap}.productionLine h4{margin-bottom:.25rem}
+#action[aria-busy="true"]::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.16em;margin-right:.5em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:binding-spin .8s linear infinite}
+@media(prefers-reduced-motion:reduce){#action[aria-busy="true"]::before{animation:none}}
+#action:not([hidden]):has(+ #discardDraft:not([hidden])){width:auto;margin-right:.5rem}
+.stickerSummary{border:1px solid #b6ccbf;border-radius:.75rem;padding:.75rem;margin-top:.7rem;overflow-wrap:anywhere}.stickerSummary h4,.stickerSummary p{margin:.4rem 0}.stickerSummary ol{margin:.4rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.2em .8em;list-style-position:inside}.stickerSummary li{white-space:pre-wrap}
 </style>
 
 <script>
@@ -33,13 +37,13 @@ button,select,input,textarea{font:inherit;color:inherit}button{border:1px solid 
 #form,.panel{background:#fff;padding:clamp(1rem,4vw,2.2rem);border:1px solid var(--line);border-radius:1rem;margin:1rem 0}h2,h3{line-height:1.4;margin:.6rem 0}h3{font-size:1.12rem}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}.chips button{font-size:.9rem;padding:.4rem .7rem}.hint,footer,#status,#state{color:var(--muted)}footer{text-align:center;font-size:.875rem}.total{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:1.2rem 0 .7rem;padding-top:1rem}.total strong{font-size:1.35rem}.primary{width:100%;background:#174d44;color:white;border-color:#174d44;padding:.8rem}#alert{background:#fff3c0;padding:.8rem;border-radius:.6rem;margin:.8rem 0;overflow-wrap:anywhere}#continue,#friend,#action{margin:.4rem 0}#continue:not([hidden]),#friend:not([hidden]){display:block}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #227bbe;outline-offset:2px}[hidden]{display:none!important}
 @media(max-width:34rem){.tiles{grid-template-columns:1fr}.tiles img{width:4rem}.pair{grid-template-columns:1fr;gap:0}.hero img{width:4.5rem}main{width:calc(100% - 1.25rem)}}
 
-</style></head><body><main id="shareStart" class="narrow" role="status"><h1>正在準備轉分享…</h1><p>名片準備好後會自動開啟 LINE 分享名單。</p></main><main id="memberMain" class="narrow"><header><span class="brand">✳ 客訂工房</span><a id="shop">瀏覽訂購站</a></header>
+</style></head><body><main id="shareStart" class="narrow" role="status"><h1>正在準備轉分享…</h1><p>名片準備好後會自動開啟 LINE 分享名單。</p></main><main id="memberMain" class="narrow"><header><span class="brand">✳ 貼圖名片客定服務網</span><a id="shop">瀏覽訂購站</a></header>
 <section class="hero"><div><span class="eyebrow">MEMBER DESK</span><h1 id="heading">LINE 會員服務</h1><p id="intro"></p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgMjQwIDE3MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImNhcmQtdGl0bGUiPgogIDx0aXRsZSBpZD0iY2FyZC10aXRsZSI+6JaE6I2357ag6IiH6JeN6Imy55aK5pS+55qE5pW45L2N5ZCN54mHPC90aXRsZT4KICA8ZyBzdHJva2U9IiMyMzI3NDMiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSAxMjMgODYpIj4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ2IiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiMyMzI3NDMiLz4KICAgICAgPHJlY3QgeD0iNDUiIHk9IjQyIiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiM4MTlkZmEiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFlNGZmIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTE2NCA1M2gxMHE1IDAgNSA1djciLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0icm90YXRlKC05IDExOCA4NSkiPgogICAgICA8cmVjdCB4PSIzNSIgeT0iMzQiIHdpZHRoPSIxNDkiIGhlaWdodD0iOTMiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIvPgogICAgICA8cmVjdCB4PSI0MSIgeT0iNDAiIHdpZHRoPSIxMzciIGhlaWdodD0iODEiIHJ4PSIxMCIgZmlsbD0iIzhiZDljYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ5IiB3aWR0aD0iNDciIGhlaWdodD0iNjIiIHJ4PSI4IiBmaWxsPSIjZTVmZmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHBhdGggZmlsbD0iIzQ5NjNiOSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNTQgMTA0YzItMTIgMTAtMTggMTgtMThzMTcgNiAxOSAxOFoiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZDZiMiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNjAgNzNjMC04IDYtMTQgMTMtMTQgOCAwIDEzIDcgMTMgMTVzLTQgMTUtMTMgMTVjLTggMC0xMy04LTEzLTE2WiIvPgogICAgICA8cGF0aCBmaWxsPSIjMzUzOTUzIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik01OSA3NGMtMi03IDEtMTUgNi0xOCA1LTQgMTQtMyAxNyAxIDUtMSA4IDMgNyA3IDAgMy0yIDctNSA4LTMtMi00LTYtNS04LTQgNS0xMSA4LTIwIDEwWiIvPgogICAgICA8ZyBmaWxsPSIjMjMyNzQzIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjY5IiBjeT0iNzYiIHI9IjEuNSIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNzYiIHI9IjEuNSIvPjwvZz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik03MiA4MXEzIDMgNi0xIi8+CiAgICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTEwOCA2MWgzOSIvPgogICAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTEwOCA3NGg1M20tNTMgOWgzMyIvPgogICAgICA8cmVjdCB4PSIxMDgiIHk9Ijk0IiB3aWR0aD0iMzkiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmNmJjIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0iI2ZmZTM2NSIgZD0ibTE5NCA4MyA4IDEyIDE0IDMtMTAgMTEgMSAxNi0xNC03LTE0IDYgMi0xNi0xMC0xMSAxNS0yWiIvPgogICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im0xODYgMTA1IDQgNCA4LTkiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Im0zOCAzMi02LTdtMTMgMy0xLTltMTYxIDQ1IDgtMyIvPgogICAgPHBhdGggZmlsbD0iI2ZlYjJiYyIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im01MiAxMzMgMyA3IDcgMy03IDMtMyA4LTMtOC03LTMgNy0zWiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""></section>
 <section class="panel"><p id="state" role="status">正在開啟服務…</p><a hidden id="friend">加入官方帳號</a>
 <div id="adminTools" hidden></div>
 <dialog id="cancelPrompt" aria-labelledby="cancelTitle" aria-describedby="cancelItem"><h2 id="cancelTitle">確定要取消這筆訂單嗎？</h2><p id="cancelItem"></p><form method="dialog"><button value="no" autofocus>保留訂單</button><button value="yes">確認取消訂單</button></form></dialog>
 <form id="binding" hidden><label>姓名<input id="name" maxlength="60" autocomplete="name" required></label><label>聯絡手機<input id="phone" maxlength="10" pattern="09[0-9]{8}" inputmode="tel" autocomplete="tel-national" placeholder="09 開頭的十碼手機" required></label><p class="hint">姓名與手機將與此 LINE 帳號一起儲存，供會員識別與本次及後續訂單聯絡。手機是自填聯絡資料，不是簡訊驗證。</p><button class="primary">同意並完成綁定</button></form>
-<button class="primary" hidden id="action"></button><a hidden id="continue">開始選購貼圖與名片</a></section><footer>客訂服務工作室 · LINE 會員服務</footer></main><script>
+<button class="primary" hidden id="action"></button><button type="button" hidden id="discardDraft">取消這次填寫</button><a hidden id="continue">開始選購貼圖與名片</a></section><footer>客訂服務 · LINE 會員服務</footer></main><script>
 'use strict';
 const cfg=window.SHOP_CONFIG,$=id=>document.getElementById(id),GATE='請先加入官方帳號綁定LINE會員才可以選購填寫';
 const preview=!cfg.apiUrl;
@@ -73,21 +77,32 @@ function action(label,handler){const b=$('action');b.textContent=label;b.hidden=
 async function done(ticket,created=false,summary){$('binding').hidden=$('action').hidden=true;
   if(!ticket){showState(created?'綁定成功！已儲存你的姓名、手機和 LINE 帳號。':'這個 LINE 帳號已完成會員綁定，不需再次輸入。');$('continue').hidden=false;return;}
   const r=summary||await api('review',{ticket,token:liff.getAccessToken()});
-  showState(r.product+' × '+r.quantity+'，合計 '+money(r.amount)+'。請只確認你自己剛填寫的訂單。');
+  const send=$('action'),discard=$('discardDraft');let working=false,ended=false;
+  function expired(){if(!working&&!ended&&r.expires&&Date.now()>=r.expires){send.hidden=discard.hidden=true;$('continue').hidden=false;showState('確認連結已過期，請回訂購頁重新填寫，或至「我的訂單」查看已送出的訂單。');return true;}return false;}
+  if(expired())return;
+  let expiryTimer;if(r.expires)expiryTimer=setTimeout(expired,Math.max(0,r.expires-Date.now())+50);
+  showState(r.product+' × '+r.quantity+'，合計 '+money(r.amount)+'。此時仍是草稿，尚未成立訂單。');
+  discard.hidden=false;discard.onclick=async()=>{
+    if(working||ended||expired()||!window.confirm('取消這次填寫？這個確認連結將不能再使用。'))return;
+    working=send.disabled=discard.disabled=true;try{await api('discardDraft',{ticket,token:liff.getAccessToken()});ended=true;clearTimeout(expiryTimer);send.hidden=discard.hidden=true;$('continue').hidden=false;showState('已取消這次填寫，沒有成立訂單。');}
+    catch(e){showState(e.message);}finally{working=send.disabled=discard.disabled=false;expired();}
+  };
   action('確認送出這筆訂單',async()=>{
-    showState('正在送出，請稍候…');const probe=window.crypto?.randomUUID?.(),params={ticket,probe,token:liff.getAccessToken()};let shown=false,finished=false,timer;
+    if(working||ended||expired())return;
+    working=discard.disabled=true;send.setAttribute('aria-busy','true');send.textContent='送出中，請勿關閉此頁面';showState('正在確認並儲存訂單…');const probe=window.crypto?.randomUUID?.(),params={ticket,probe,token:liff.getAccessToken()};let shown=false,finished=false,timer;
     function display(j){
       const text=(j.existing?'這筆訂單已經送出，不需重複訂購。':'訂單已送出！')+' 品項：'+r.product+' × '+r.quantity+'，編號：'+j.order+'，金額 '+money(j.amount)+'，狀態：';
       showState(text);$('state').append(statusBadge(j.status),document.createTextNode('。'+(j.notice||'')));$('action').hidden=true;$('continue').hidden=false;
-      if(!shown){shown=true;window.alert(text+j.status+'。');}
+      ended=true;discard.hidden=true;clearTimeout(expiryTimer);
+      if(!shown){shown=true;window.alert(j.existing?text+j.status+'。':'感謝您的訂購！我們將盡速與您聯繫，提供相片及相關事宜。');}
     }
     async function probeReceipt(left){
       try{const j=await api('commitReceipt',params);if(!finished&&j.receipt)display(j.receipt);}catch(_){}
-      if(left>1&&!finished&&!shown)timer=setTimeout(()=>probeReceipt(left-1),3000);
+      if(left>1&&!finished&&!shown)timer=setTimeout(()=>probeReceipt(left-1),2000);
     }
-    if(probe)timer=setTimeout(()=>probeReceipt(3),2500);
+    if(probe)timer=setTimeout(()=>probeReceipt(4),1500);
     try{display(await api('confirm',params));}catch(err){if(!shown)throw err;}
-    finally{finished=true;clearTimeout(timer);}
+    finally{finished=true;clearTimeout(timer);working=discard.disabled=false;send.removeAttribute('aria-busy');send.textContent='確認送出這筆訂單';expired();}
   });
 }
 function paintEntry(page){
@@ -121,12 +136,27 @@ function detailsBox(r,admin,initial){
   function render(lines){
     body.replaceChildren();
     if(!lines.length)body.append(create('p','這筆訂單沒有製作明細。'));
-    for(const item of lines){
-      const isCard=r.kind==='LINE數位名片',block=create('section',null,'productionLine');
-      block.append(create('h4','第 '+item.seq+(isCard?' 頁':' 張')),create('p',item.text||'（未填寫內容）'));
-      for(const [label,val] of [['文字方案',item.pack],['名片顯示姓名',item.name],['公司／職稱',item.company],['聯絡方式',item.contact],['製作備註',item.note]])if(val)block.append(create('p',label+'：'+val));
-      if(isCard&&item.asset){try{const url=new URL(item.asset);if(url.protocol==='https:'&&!url.username&&!url.password){const link=create('a','開啟第 '+item.seq+' 頁素材');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';block.append(link);}}catch(_){}}
-      body.append(block);
+    if(lines.length&&r.kind==='LINE貼圖'){
+      const group=create('section',null,'stickerSummary'),phrases=create('ol');group.append(create('h4','貼圖文字（共 '+lines.length+' 張）'),phrases);
+      for(const item of lines){const li=create('li',item.text||'（未填寫）');li.value=Number(item.seq);phrases.append(li);}
+      for(const [key,label] of [['pack','文字方案'],['note','製作備註']]){
+        const vals=new Map();for(const item of lines){if(item[key]){if(!vals.has(item[key]))vals.set(item[key],[]);vals.get(item[key]).push(item.seq);}}
+        group.append(create('p',label+'：'+([...vals].map(([v,seq])=>seq.length===lines.length?v:'第 '+seq.join('、')+' 張：'+v).join('；')||'未填寫')));
+      }
+      body.append(group);loaded=true;return;
+    }
+    if(lines.length){
+      const group=create('section',null,'stickerSummary');
+      for(const [key,label] of [['name','名片顯示姓名'],['company','公司／職稱'],['contact','聯絡方式'],['note','製作備註']]){
+        const vals=new Map();for(const item of lines)if(item[key]){if(!vals.has(item[key]))vals.set(item[key],[]);vals.get(item[key]).push(item.seq);}
+        if(vals.size)group.append(create('p',label+'：'+[...vals].map(([v,seq])=>seq.length===lines.length?v:'第 '+seq.join('、')+' 頁：'+v).join('；')));
+      }
+      for(const item of lines){
+        const block=create('div',null,'productionLine');block.append(create('strong','第 '+item.seq+' 頁'),create('p',item.text||'（未填寫內容）'));
+        if(item.asset){try{const url=new URL(item.asset);if(url.protocol==='https:'&&!url.username&&!url.password){const link=create('a','開啟第 '+item.seq+' 頁素材');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';block.append(link);}}catch(_){}}
+        group.append(block);
+      }
+      body.append(group);
     }
     loaded=true;
   }

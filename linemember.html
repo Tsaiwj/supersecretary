@@ -22,6 +22,7 @@ if(memberRouteHint(location.search)==='share'){document.documentElement.dataset.
 #action:not([hidden]):has(+ #discardDraft:not([hidden])){width:auto;margin-right:.5rem}
 .stickerSummary{border:1px solid #b6ccbf;border-radius:.75rem;padding:.75rem;margin-top:.7rem;overflow-wrap:anywhere}.stickerSummary h4,.stickerSummary p{margin:.4rem 0}.stickerSummary ol{margin:.4rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.2em .8em;list-style-position:inside}.stickerSummary li{white-space:pre-wrap}
 </style>
+<link rel="preconnect" href="https://script.google.com"><link rel="preload" as="script" href="https://static.line-scdn.net/liff/edge/2/sdk.js">
 
 <script>
 // 公開的 Google 網頁應用程式網址。訂購站不需要 LIFF 設定。
@@ -38,13 +39,13 @@ button,select,input,textarea{font:inherit;color:inherit}button{border:1px solid 
 #form,.panel{background:#fff;padding:clamp(1rem,4vw,2.2rem);border:1px solid var(--line);border-radius:1rem;margin:1rem 0}h2,h3{line-height:1.4;margin:.6rem 0}h3{font-size:1.12rem}details{margin:1rem 0}summary{cursor:pointer;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}.chips button{font-size:.9rem;padding:.4rem .7rem}.hint,footer,#status,#state{color:var(--muted)}footer{text-align:center;font-size:.875rem}.total{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:1.2rem 0 .7rem;padding-top:1rem}.total strong{font-size:1.35rem}.primary{width:100%;background:#174d44;color:white;border-color:#174d44;padding:.8rem}#alert{background:#fff3c0;padding:.8rem;border-radius:.6rem;margin:.8rem 0;overflow-wrap:anywhere}#continue,#friend,#action{margin:.4rem 0}#continue:not([hidden]),#friend:not([hidden]){display:block}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #227bbe;outline-offset:2px}[hidden]{display:none!important}
 @media(max-width:34rem){.tiles{grid-template-columns:1fr}.tiles img{width:4rem}.pair{grid-template-columns:1fr;gap:0}.hero img{width:4.5rem}main{width:calc(100% - 1.25rem)}}
 
-</style></head><body><main id="shareStart" class="narrow" role="status"><h1>正在準備轉分享…</h1><p>名片準備好後會自動開啟 LINE 分享名單。</p></main><main id="memberMain" class="narrow"><header><span class="brand">✳ 貼圖名片客定服務網</span><nav><a id="draftHome">我的訂單草稿</a> · <a id="shop">瀏覽訂購站</a></nav></header>
+</style></head><body><main id="shareStart" class="narrow" role="status"><h1>正在準備轉分享…</h1><p>名片準備好後會自動開啟 LINE 分享名單。</p></main><main id="memberMain" class="narrow"><header><span class="brand">✳ 貼圖名片客定服務網</span><nav><a id="draftHome">我的訂單草稿</a></nav></header>
 <section class="hero"><div><span class="eyebrow">MEMBER DESK</span><h1 id="heading">LINE 會員服務</h1><p id="intro"></p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMTcwIiB2aWV3Qm94PSIwIDAgMjQwIDE3MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9ImNhcmQtdGl0bGUiPgogIDx0aXRsZSBpZD0iY2FyZC10aXRsZSI+6JaE6I2357ag6IiH6JeN6Imy55aK5pS+55qE5pW45L2N5ZCN54mHPC90aXRsZT4KICA8ZyBzdHJva2U9IiMyMzI3NDMiIHN0cm9rZS13aWR0aD0iMi44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSAxMjMgODYpIj4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ2IiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiMyMzI3NDMiLz4KICAgICAgPHJlY3QgeD0iNDUiIHk9IjQyIiB3aWR0aD0iMTQ1IiBoZWlnaHQ9IjkxIiByeD0iMTMiIGZpbGw9IiM4MTlkZmEiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDFlNGZmIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTE2NCA1M2gxMHE1IDAgNSA1djciLz4KICAgIDwvZz4KICAgIDxnIHRyYW5zZm9ybT0icm90YXRlKC05IDExOCA4NSkiPgogICAgICA8cmVjdCB4PSIzNSIgeT0iMzQiIHdpZHRoPSIxNDkiIGhlaWdodD0iOTMiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIvPgogICAgICA8cmVjdCB4PSI0MSIgeT0iNDAiIHdpZHRoPSIxMzciIGhlaWdodD0iODEiIHJ4PSIxMCIgZmlsbD0iIzhiZDljYSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgPHJlY3QgeD0iNDkiIHk9IjQ5IiB3aWR0aD0iNDciIGhlaWdodD0iNjIiIHJ4PSI4IiBmaWxsPSIjZTVmZmY1IiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgPHBhdGggZmlsbD0iIzQ5NjNiOSIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNTQgMTA0YzItMTIgMTAtMTggMTgtMThzMTcgNiAxOSAxOFoiLz4KICAgICAgPHBhdGggZmlsbD0iI2ZmZDZiMiIgc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNjAgNzNjMC04IDYtMTQgMTMtMTQgOCAwIDEzIDcgMTMgMTVzLTQgMTUtMTMgMTVjLTggMC0xMy04LTEzLTE2WiIvPgogICAgICA8cGF0aCBmaWxsPSIjMzUzOTUzIiBzdHJva2Utd2lkdGg9IjIiIGQ9Ik01OSA3NGMtMi03IDEtMTUgNi0xOCA1LTQgMTQtMyAxNyAxIDUtMSA4IDMgNyA3IDAgMy0yIDctNSA4LTMtMi00LTYtNS04LTQgNS0xMSA4LTIwIDEwWiIvPgogICAgICA8ZyBmaWxsPSIjMjMyNzQzIiBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjY5IiBjeT0iNzYiIHI9IjEuNSIvPjxjaXJjbGUgY3g9Ijc5IiBjeT0iNzYiIHI9IjEuNSIvPjwvZz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik03MiA4MXEzIDMgNi0xIi8+CiAgICAgIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIgZD0iTTEwOCA2MWgzOSIvPgogICAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIuOCIgZD0iTTEwOCA3NGg1M20tNTMgOWgzMyIvPgogICAgICA8cmVjdCB4PSIxMDgiIHk9Ijk0IiB3aWR0aD0iMzkiIGhlaWdodD0iMTIiIHJ4PSI2IiBmaWxsPSIjZmZmNmJjIiBzdHJva2Utd2lkdGg9IjEuOCIvPgogICAgPC9nPgogICAgPHBhdGggZmlsbD0iI2ZmZTM2NSIgZD0ibTE5NCA4MyA4IDEyIDE0IDMtMTAgMTEgMSAxNi0xNC03LTE0IDYgMi0xNi0xMC0xMSAxNS0yWiIvPgogICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im0xODYgMTA1IDQgNCA4LTkiLz4KICAgIDxwYXRoIGZpbGw9Im5vbmUiIGQ9Im0zOCAzMi02LTdtMTMgMy0xLTltMTYxIDQ1IDgtMyIvPgogICAgPHBhdGggZmlsbD0iI2ZlYjJiYyIgc3Ryb2tlLXdpZHRoPSIyLjIiIGQ9Im01MiAxMzMgMyA3IDcgMy03IDMtMyA4LTMtOC03LTMgNy0zWiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""></section>
 <section class="panel"><p id="state" role="status">正在開啟服務…</p><a hidden id="friend">加入官方帳號</a>
 <div id="adminTools" hidden></div>
 <dialog id="cancelPrompt" aria-labelledby="cancelTitle" aria-describedby="cancelItem"><h2 id="cancelTitle">確定要取消這筆訂單嗎？</h2><p id="cancelItem"></p><form method="dialog"><button value="no" autofocus>保留訂單</button><button value="yes">確認取消訂單</button></form></dialog>
 <form id="binding" hidden><label>姓名<input id="name" maxlength="60" autocomplete="name" required></label><label>聯絡手機<input id="phone" maxlength="10" pattern="09[0-9]{8}" inputmode="tel" autocomplete="tel-national" placeholder="09 開頭的十碼手機" required></label><p class="hint">姓名與手機將與此 LINE 帳號一起儲存，供會員識別與本次及後續訂單聯絡。手機是自填聯絡資料，不是簡訊驗證。</p><button class="primary">同意並完成綁定</button></form>
-<button class="primary" hidden id="action"></button><button type="button" hidden id="editDraft">編輯草稿</button><button type="button" hidden id="discardDraft">取消這次填寫</button><a hidden id="continue">開始選購貼圖與名片</a></section><footer>客訂服務 · LINE 會員服務</footer></main><script>
+<button class="primary" hidden id="action"></button><button type="button" hidden id="editDraft">編輯草稿</button><button type="button" hidden id="discardDraft">取消這次填寫</button><a hidden id="continue">查看我的訂單草稿</a></section><footer>客訂服務 · LINE 會員服務</footer></main><script>
 'use strict';
 const cfg=window.SHOP_CONFIG,$=id=>document.getElementById(id),GATE='請先加入官方帳號綁定LINE會員才可以選購填寫';
 const preview=!cfg.apiUrl;
@@ -52,7 +53,7 @@ function linkFor(id,local,query=''){return id?'https://liff.line.me/'+id+query:l
 async function api(action,data){
   const init=data?{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({...data,action})}:{};
   const r=await fetch(cfg.apiUrl+(data?'':'?action='+encodeURIComponent(action)),{...init,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
-  if(!r.ok)throw Error('無法連線，請稍後再試');const j=await r.json();if(!j.ok)throw Error(j.message||'無法完成');return j;
+  if(!r.ok)throw Error('無法連線，請稍後再試');const j=await r.json();if(!j.ok){const e=Error(j.message||'無法完成');if(j.bindingBlocked){e.bindingBlocked=true;e.friendUrl=j.friendUrl;}throw e;}return j;
 }
 function create(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;}
 function opt(el,list){el.replaceChildren(...list.map(v=>{const o=create('option',String(v));o.value=v;return o;}));}
@@ -67,21 +68,24 @@ packs:[{name:'示範問候語',words:['早安','你好','晚安','加油','收�
 <script>
 'use strict';
 const liffId='2010415210-c2I5pe4y';
-cfg.friendUrl=''; // 選填：官方帳號加好友網址
 async function initMemberLine(){
   if(!window.liff)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://static.line-scdn.net/liff/edge/2/sdk.js';sc.onload=ok;sc.onerror=()=>no(Error('LINE 登入元件未載入'));document.head.append(sc);});
   await liff.init({liffId});return liff.isLoggedIn();
 }
-const shop=linkFor(liffId,'','?page=shop');$('shop').href=$('continue').href=shop;addFriend($('friend'));
 function memberPage(page,ticket){const u=new URL(location.pathname,location.origin);u.searchParams.set('page',page);if(ticket)u.searchParams.set('ticket',ticket);return u.href;}
-$('draftHome').href=memberPage('drafts');
+function visitDraft(page,ticket){history.pushState({draftView:true},'',memberPage(page,ticket));window.onpopstate=()=>location.reload();
+  $('adminTools').replaceChildren();$('adminTools').hidden=true;for(const id of ['continue','editDraft','discardDraft','action'])$(id).hidden=true;paintEntry(page);}
+async function openDraftEditor(ticket){visitDraft('editDraft',ticket);try{await draftEditor(ticket);}catch(e){showState(e.message);action('重新載入',()=>location.reload());}}
+$('draftHome').href=$('continue').href=memberPage('drafts');
+function bindingNotice(s){$('binding').hidden=true;const a=$('friend');a.hidden=!/^https:\/\//i.test(s.friendUrl||'');if(!a.hidden)a.href=s.friendUrl;
+  showState(s.message||'請從官方帳號的圖文選單完成會員綁定。');action('重新確認',()=>location.reload());}
 function showState(t){$('state').textContent=t;}
 function action(label,handler){const b=$('action');b.textContent=label;b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await handler();}catch(e){showState(e.message);}finally{b.disabled=false;}};}
 async function done(ticket,created=false,summary){$('binding').hidden=$('action').hidden=true;
   if(!ticket){showState(created?'綁定成功！已儲存你的姓名、手機和 LINE 帳號。':'這個 LINE 帳號已完成會員綁定，不需再次輸入。');$('continue').hidden=false;return;}
   const r=summary||await api('review',{ticket,token:liff.getAccessToken()});
   const send=$('action'),discard=$('discardDraft'),edit=$('editDraft');let working=false,ended=false;
-  edit.hidden=false;edit.onclick=()=>{if(!working&&!ended&&!expired())location.assign(memberPage('editDraft',ticket));};
+  edit.hidden=false;edit.onclick=()=>{if(!working&&!ended&&!expired()){ended=true;clearTimeout(expiryTimer);openDraftEditor(ticket);}};
   function expired(){if(!working&&!ended&&r.expires&&Date.now()>=r.expires){send.hidden=discard.hidden=edit.hidden=true;$('continue').hidden=false;showState('確認連結已過期，請回訂購頁重新填寫，或至「我的訂單」查看已送出的訂單。');return true;}return false;}
   if(expired())return;
   let expiryTimer;if(r.expires)expiryTimer=setTimeout(expired,Math.max(0,r.expires-Date.now())+50);
@@ -202,7 +206,7 @@ function detailsBox(r,admin,initial){
   function expand(on){body.hidden=!on;b.textContent=on?'收合製作明細':'查看製作明細';b.setAttribute('aria-expanded',String(on));}
   b.onclick=async()=>{if(!body.hidden){expand(false);return;}expand(true);if(loaded)return;
     b.disabled=true;body.textContent='正在讀取製作明細…';
-    try{render((await api(admin?'adminProduction':'myProduction',{order:r.order,token:liff.getAccessToken()})).lines);}
+    try{render((await api(admin?'adminProduction':'myProduction',{order:r.order,rowHint:r.rowHint,token:liff.getAccessToken()})).lines);}
     catch(e){body.textContent=e.message;b.textContent='收合後可重新查詢';}finally{b.disabled=false;}
   };
   if(initial){render(initial);expand(true);}return box;
@@ -260,7 +264,7 @@ async function memberBoot(){
     // Normally LINE performs this transition itself. Some clients retain the
     // share state after init: restart on the same endpoint without OAuth data.
     const inner=memberRouteParams(location.search),route=inner.get('page');
-    if(['share','drafts','shop'].includes(route))location.replace(memberPage(route));
+    if(['share','drafts','shop','verify'].includes(route))location.replace(memberPage(route));
     else if(['checkout','editDraft'].includes(route)){const t=inner.get('ticket');if(!/^[0-9a-f-]{36}$/i.test(t||''))throw Error('草稿連結無效，請從我的訂單草稿重新開啟。');location.replace(memberPage(route,t));}
     return;
   }
@@ -285,19 +289,23 @@ async function memberBoot(){
     showState(rows.length?'選擇要繼續的草稿。':'目前沒有可繼續的草稿。');
     for(const d of rows){const card=create('article',null,'panel'),a=create('a','查看並確認訂單'),edit=create('a','編輯草稿');
       a.href=memberPage('checkout',d.ticket);edit.href=memberPage('editDraft',d.ticket);
+      // This summary already came from an authenticated draftList. Never skip
+      // the server's owner, expiry, version and price checks on final submit.
+      a.onclick=async e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();visitDraft('checkout',d.ticket);await done(d.ticket,false,d);};
+      edit.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();openDraftEditor(d.ticket);};
       card.append(create('h3',d.product),create('p',d.quantity+' 份 · '+money(d.amount)+' · '+new Date(d.expires).toLocaleTimeString('zh-TW')+' 到期'),a,document.createTextNode('　'),edit);box.append(card);}
     return;
   }
   if(page==='myOrders'){await myOrdersView(q.get('kind'),Number(q.get('p')||0));return;}
   const token=liff.getAccessToken();
-  try{const s=await api('state',ticket?{token,ticket}:{token});if(s.bound){await done(ticket,false,s.review);return;}}catch(e){showState(e.message);action('重新確認',()=>location.reload());return;}
+  try{const s=await api('state',ticket?{token,ticket}:{token});if(s.bindingBlocked){bindingNotice(s);return;}if(s.bound){await done(ticket,false,s.review);return;}if(ticket||s.canBind!==true){bindingNotice(s);return;}}catch(e){showState(e.message);action('重新確認',()=>location.reload());return;}
   showState('第一次綁定，請填寫姓名與手機。');$('binding').hidden=false;
   $('binding').onsubmit=async e=>{
     e.preventDefault();const form=e.currentTarget,b=form.querySelector('button');if(b.disabled)return;
     const label=b.textContent,loading='正在綁定中，請稍後…';
     b.disabled=true;form.setAttribute('aria-busy','true');b.textContent=loading;showState(loading);$('action').hidden=true;
     try{const r=await api('bind',{token:liff.getAccessToken(),name:$('name').value,phone:$('phone').value});await done(ticket,r.created);}
-    catch(err){showState(err.message);action('重新確認',()=>location.reload());}
+    catch(err){if(err.bindingBlocked)bindingNotice(err);else{showState(err.message);action('重新確認',()=>location.reload());}}
     finally{form.removeAttribute('aria-busy');b.textContent=label;b.disabled=false;}
   };
 }
